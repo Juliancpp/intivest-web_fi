@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, TrendingUp, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, FlaskConical, Sparkles } from 'lucide-react';
+import logo from '@/assets/intivest-logo.png';
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -28,9 +29,7 @@ export default function Landing() {
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
               className="inline-block mb-6"
             >
-              <div className="w-20 h-20 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center shadow-lg pulse-glow">
-                <Sparkles className="w-10 h-10 text-white" />
-              </div>
+              <img src={logo} alt="Intivest Logo" className="w-32 h-32 pulse-glow" />
             </motion.div>
 
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-fade-in">
@@ -58,11 +57,11 @@ export default function Landing() {
               className="glass p-6 rounded-2xl shadow-md"
             >
               <div className="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6 text-accent" />
+                <BookOpen className="w-6 h-6 text-accent" />
               </div>
-              <h3 className="font-semibold text-lg mb-2">Inversiones Inteligentes</h3>
+              <h3 className="font-semibold text-lg mb-2">Educación en Inversiones</h3>
               <p className="text-muted-foreground text-sm">
-                Recomendaciones personalizadas basadas en tu perfil de riesgo y objetivos.
+                Aprende a invertir con contenido educativo personalizado según tus objetivos.
               </p>
             </motion.div>
 
@@ -71,11 +70,11 @@ export default function Landing() {
               className="glass p-6 rounded-2xl shadow-md"
             >
               <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-primary" />
+                <FlaskConical className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="font-semibold text-lg mb-2">Seguridad Garantizada</h3>
+              <h3 className="font-semibold text-lg mb-2">Simulación sin Riesgos</h3>
               <p className="text-muted-foreground text-sm">
-                Tus datos están protegidos con encriptación de nivel bancario.
+                Practica tus estrategias de inversión en un entorno simulado y seguro.
               </p>
             </motion.div>
 
