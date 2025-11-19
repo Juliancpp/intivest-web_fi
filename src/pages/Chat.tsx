@@ -60,9 +60,14 @@ export default function Chat() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-background">
+    <div className="h-screen flex flex-col bg-background relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 gradient-bg opacity-5" />
+      <div className="absolute top-20 right-20 w-96 h-96 bg-success/10 rounded-full blur-3xl float" />
+      <div className="absolute bottom-20 left-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl float" style={{ animationDelay: '1s' }} />
+      
       {/* Header */}
-      <div className="glass border-b border-border p-4 flex items-center gap-4 shadow-sm">
+      <div className="glass border-b border-border p-4 flex items-center gap-4 shadow-sm relative z-10">
         <div className="w-12 h-12 bg-gradient-to-br from-accent to-primary rounded-xl flex items-center justify-center pulse-glow">
           <Sparkles className="w-6 h-6 text-white" />
         </div>
@@ -79,7 +84,7 @@ export default function Chat() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-4">
+      <div className="flex-1 overflow-y-auto p-6 space-y-4 relative z-10">
         <AnimatePresence initial={false}>
           {messages.map((msg, i) => (
             <motion.div
@@ -128,13 +133,13 @@ export default function Chat() {
           </motion.div>
         )}
 
-        {/* Quick Actions */}
-        {messages.length === 1 && (
-          <motion.div
+      {/* Quick Actions */}
+      {messages.length === 1 && (
+        <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-wrap gap-2 justify-center pt-4"
+            className="flex flex-wrap gap-2 justify-center pt-4 relative z-10"
           >
             {quickActions.map((action) => {
               const Icon = action.icon;
@@ -156,7 +161,7 @@ export default function Chat() {
       </div>
 
       {/* Input */}
-      <div className="glass border-t border-border p-4">
+      <div className="glass border-t border-border p-4 relative z-10">
         <div className="flex gap-3 max-w-4xl mx-auto">
           <input
             value={input}
