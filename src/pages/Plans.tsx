@@ -37,8 +37,8 @@ export default function Plans() {
         'Chat prioritario con asesores',
         'Alertas automáticas',
       ],
-      cta: 'Suscribirme ahora',
-      action: () => alert('Redirigiendo al checkout... 🚀'),
+      cta: 'Acceder a Premium',
+      action: () => navigate('/premium'),
       highlighted: true,
     },
   ];
