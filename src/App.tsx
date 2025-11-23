@@ -8,6 +8,7 @@ import Survey from "./pages/Survey";
 import Welcome from "./pages/Welcome";
 import Plans from "./pages/Plans";
 import Chat from "./pages/Chat";
+import Premium from "./pages/Premium";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/welcome" element={<Welcome />} />
           <Route path="/plans" element={<Plans />} />
           <Route path="/chat" element={<Chat />} />
+          <Route path="/premium" element={<Premium />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
